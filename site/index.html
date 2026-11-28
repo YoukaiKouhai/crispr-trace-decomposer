@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TIDE · Trace explorer</title>
+  <link rel="icon" href="data:,"><link rel="stylesheet" href="./site.css">
+  <script defer src="./vendor/plotly-basic-3.1.0.min.js"></script>
+  <script defer src="./report-data.js"></script><script defer src="./explorer.js"></script>
+</head>
+<body>
+  <header><strong>TIDE</strong><span>Tracking of Indels by Decomposition</span></header>
+  <main>
+    <div class="top"><h1>Trace explorer</h1>
+      <label>Dataset <select id="dataset"><option value="real">Bundled AB1 pair</option><option value="synthetic">Synthetic benchmark</option></select></label>
+    </div>
+    <p id="source" aria-live="polite"></p>
+    <dl class="stats"><div><dt>Estimated editing</dt><dd id="editing"></dd></div><div><dt>Model fit · R²</dt><dd id="r2"></dd></div><div><dt>Fit window · bp</dt><dd id="window"></dd></div></dl>
+    <section class="panel" aria-label="Interactive analysis">
+      <div class="views" aria-label="Chart">
+        <button data-view="spectrum">Indel spectrum</button><button data-view="traces">Chromatograms</button>
+        <button data-view="fit">Reconstruction</button><button data-view="qc">Read quality</button>
+      </div>
+      <div id="fit-tools" hidden>
+        <label>Dye channel <select id="channel"><option>A</option><option>C</option><option>G</option><option>T</option></select></label>
+        <label><input type="checkbox" id="overlay" checked> Show fitted signal</label>
+      </div>
+      <div id="chart"></div><p id="caption"></p>
+    </section>
+    <section class="notes"><div><h2>Fit notes</h2><p id="note"></p></div>
+      <div><h2 id="second-title">Input files</h2><p id="second-note"></p></div></section>
+    <details><summary>Component frequencies</summary><table><thead id="head"></thead><tbody id="rows"></tbody></table></details>
+    <footer><a id="csv" download>Download spectrum CSV</a><span>New AB1 pairs can be analyzed with the local Python app.</span></footer>
+    <noscript>Enable JavaScript to explore the figures. The two spectrum CSV files are also available in this folder.</noscript>
+  </main>
+</body></html>

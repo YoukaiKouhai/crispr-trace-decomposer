@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TIDE · Trace decomposition</title>
+  <link rel="icon" href="data:,">
+  <link href="/assets/style.css" rel="stylesheet"><script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <header><div class="header-inner"><strong class="brand">TIDE</strong><span class="product">Trace decomposition</span><span class="local">Local workspace</span></div></header>
+  <main>
+    <aside><h1>Analysis inputs</h1>
+      <form id="inputs">
+        <fieldset id="controls"><legend>Chromatogram pair</legend>
+          <div class="modes"><label><input type="radio" name="source" value="example" checked> Example pair</label><label><input type="radio" name="source" value="files"> My files</label></div>
+          <div id="example-files" class="file-list"><div><span>Control</span><code>example1.ab1</code></div><div><span>Edited</span><code>example2.ab1</code></div></div>
+          <div id="uploads" hidden><label>Control AB1<input type="file" name="control" accept=".ab1,.abi"></label><label>Edited AB1<input type="file" name="edited" accept=".ab1,.abi"></label></div>
+          <label for="guide">Guide sequence</label><input id="guide" name="guide" value="ATCACTCTCGGCATGGACGA" required spellcheck="false" autocomplete="off" aria-describedby="guide-hint"><small id="guide-hint">20 DNA bases, excluding the PAM.</small>
+          <details><summary>Analysis settings</summary>
+            <label>Maximum indel size (bp)<input type="number" name="max_indel" value="10" min="1" max="50" required></label>
+            <label>Alignment start (bp)<input type="number" name="alignment_start" min="1" placeholder="Automatic"></label>
+            <div class="window"><label>Fit start (bp)<input type="number" name="start" min="1" placeholder="Auto"></label><label>Fit end (bp)<input type="number" name="end" min="1" placeholder="Auto"></label></div>
+            <label>Cut after base<input type="number" name="cut_after" min="1" placeholder="Use guide sequence"></label>
+            <small>A coordinate overrides the guide. Use 187 to compare the reference demo window.</small>
+          </details>
+          <button class="primary" type="submit">Analyze traces</button>
+        </fieldset>
+      </form>
+    </aside>
+    <section class="workspace" aria-labelledby="results-title">
+      <div class="section-heading"><h2 id="results-title">Decomposition</h2><button id="export" hidden>Export CSV</button></div>
+      <p id="status" role="status" aria-live="polite">Reading example chromatograms…</p>
+      <div id="results" hidden>
+        <div class="metrics">
+          <div><span>Estimated editing</span><strong id="efficiency"></strong></div>
+          <div><span>Model fit · R²</span><strong id="fit"></strong></div>
+          <div><span>Cut after base</span><strong id="cut"></strong></div>
+        </div>
+        <div class="views" aria-label="Results view"><button type="button" data-view="0">Indel spectrum</button><button type="button" data-view="1">Aberrant signal</button><button type="button" data-view="2">Chromatograms</button><button type="button" data-view="3">+1 composition</button></div>
+        <figure><img id="plot" alt=""><figcaption id="caption"></figcaption></figure>
+        <div class="qc"><h3>Read quality</h3><p id="qc-text"></p><p id="warning" hidden></p></div>
+        <details class="table-box"><summary>Indel frequencies</summary><table><thead><tr><th>Size (bp)</th><th>Estimated frequency</th><th>Approx. p-value</th></tr></thead><tbody id="rows"></tbody></table></details>
+      </div>
+    </section>
+  </main>
+</body></html>
